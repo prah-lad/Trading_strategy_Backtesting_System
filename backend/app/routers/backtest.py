@@ -3,7 +3,14 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.backtest import buy_and_hold, rsi_strategy, run_backtest, sma_crossover
+from app.backtest import (
+    buy_and_hold,
+    load_price_history,
+    max_drawdown,
+    rsi_strategy,
+    run_backtest,
+    sma_crossover,
+)
 from app.database import SessionLocal
 from app.models import Ticker
 
@@ -48,6 +55,8 @@ def backtest(req: BacktestRequest):
 
     start_value = float(result.equity_curve[0][1])
     end_value = float(result.equity_curve[-1][1])
+    max_dd_pct, drawdown_curve = max_drawdown(result.equity_curve)
+    bars = load_price_history(req.symbol)
 
     return {
         "symbol": req.symbol.upper(),
@@ -55,8 +64,24 @@ def backtest(req: BacktestRequest):
         "starting_value": start_value,
         "ending_value": end_value,
         "total_return_pct": (end_value - start_value) / start_value * 100,
+        "max_drawdown_pct": float(max_dd_pct),
         "equity_curve": [
             {"date": d.isoformat(), "value": float(v)} for d, v in result.equity_curve
+        ],
+        "drawdown_curve": [
+            {"date": d.isoformat(), "drawdown_pct": float(dd)} for d, dd in drawdown_curve
+        ],
+        "price_history": [
+            {"date": b.date.isoformat(), "close": float(b.close)} for b in bars
+        ],
+        "trades": [
+            {
+                "date": t.date.isoformat(),
+                "action": t.action,
+                "price": float(t.price),
+                "shares": t.shares,
+            }
+            for t in result.trades
         ],
         "trade_count": len(result.trades),
     }

@@ -106,6 +106,24 @@ def rsi(closes, window=14):
     return 100 - (100 / (1 + rs))
 
 
+def max_drawdown(equity_curve):
+    """
+    Tracks the running peak portfolio value and how far below it the
+    portfolio currently sits, as a percentage. Returns (max_drawdown_pct,
+    drawdown_curve), where drawdown_curve is [(date, drawdown_pct), ...]
+    and every drawdown_pct is <= 0 (0 means at a new peak).
+    """
+    peak = equity_curve[0][1]
+    max_dd = Decimal(0)
+    drawdown_curve = []
+    for d, value in equity_curve:
+        peak = max(peak, value)
+        drawdown_pct = (value - peak) / peak * 100
+        max_dd = min(max_dd, drawdown_pct)
+        drawdown_curve.append((d, drawdown_pct))
+    return max_dd, drawdown_curve
+
+
 def sma_crossover(short_window=20, long_window=50):
     """BUY when the short moving average crosses above the long one, SELL on the reverse cross."""
     def strategy(bars):
