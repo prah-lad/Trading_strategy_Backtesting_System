@@ -1,0 +1,108 @@
+.form {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.fields {
+  display: grid;
+  grid-template-columns: minmax(145px, 1.4fr) repeat(3, minmax(106px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+.form label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.form input,
+.form select {
+  width: 100%;
+  min-width: 0;
+}
+.parameters,
+.stocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+.parameters label {
+  width: 145px;
+}
+.stocks button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--hover);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.stocks button:hover {
+  border-color: var(--soft);
+}
+.stocks select {
+  width: auto;
+  max-width: 100%;
+}
+.summary {
+  display: grid;
+  gap: 4px;
+  padding: 0 16px 14px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.summary p:first-child {
+  font-size: 14px;
+}
+.summary strong {
+  color: var(--ink);
+  margin-inline: 5px;
+  font-weight: 600;
+}
+.company {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--soft);
+}
+@media (max-width: 960px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fields button {
+    justify-self: start;
+  }
+}
+@media (max-width: 550px) {
+  .company {
+    display: block;
+    margin: 0;
+  }
+  .parameters label {
+    width: calc(50% - 6px);
+  }
+}
+.chartHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+.chartHeader h2,
+.chartHeader + div h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.chartStat {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

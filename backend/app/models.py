@@ -1,6 +1,6 @@
 from sqlalchemy import (
     Column, Integer, String, Date, Numeric, BigInteger,
-    ForeignKey, UniqueConstraint, Index, DateTime
+    ForeignKey, UniqueConstraint, Index, DateTime, JSON
 )
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
@@ -44,3 +44,11 @@ class PriceData(Base):
 
     def __repr__(self):
         return f"<PriceData {self.ticker_id} {self.date} {self.adjusted_close}>"
+
+class SavedBacktest(Base):
+    __tablename__ = "saved_backtests"
+
+    id = Column(Integer, primary_key=True)
+    kind = Column(String(10), nullable=False)
+    parameters = Column(JSON, nullable=False)
+    created_at = Column(DateTime, nullable=False, server_default=func.now())
